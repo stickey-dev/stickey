@@ -107,6 +107,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             autoMenu.addItem(i)
         }
         menu.addItem(submenu("Auto-Release After", autoMenu))
+
+        let silenceMenu = NSMenu()
+        for (title, secs) in [("Off", 0), ("2 seconds", 2), ("3 seconds", 3), ("5 seconds", 5), ("10 seconds", 10)] {
+            let i = item(title, #selector(chooseSilence(_:)), on: settings.silenceSeconds == secs)
+            i.tag = secs
+            silenceMenu.addItem(i)
+        }
+        if settings.silenceSeconds > 0 && SilenceWatcher.permission != .authorized {
+            silenceMenu.addItem(.separator())
+            silenceMenu.addItem(item("⚠︎ Allow Microphone…", #selector(openMicSettings)))
+        }
+        silenceMenu.addItem(.separator())
+        silenceMenu.addItem(disabled("Watches only the sound level. Nothing is recorded."))
+        menu.addItem(submenu("Release After Silence", silenceMenu))
         menu.addItem(item("Typing or Clicking Releases (Enter Sends)", #selector(toggleReleaseOnInput),
                           on: settings.releaseOnInput))
         menu.addItem(item("Show Listening Badge", #selector(toggleBadge), on: settings.showBadge))
@@ -183,6 +197,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     @objc private func chooseAutoRelease(_ sender: NSMenuItem) { settings.autoReleaseSeconds = sender.tag }
+
+    @objc private func chooseSilence(_ sender: NSMenuItem) {
+        settings.silenceSeconds = sender.tag
+        guard sender.tag > 0 else { return }
+        switch SilenceWatcher.permission {
+        case .notDetermined: SilenceWatcher.requestPermission { _ in }
+        case .denied, .restricted: openMicSettings()
+        default: break
+        }
+    }
+
+    @objc private func openMicSettings() {
+        NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone")!)
+    }
 
     @objc private func toggleRemote() {
         settings.remoteEnabled.toggle()

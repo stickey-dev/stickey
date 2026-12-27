@@ -56,6 +56,8 @@ final class KeyLatch {
         held = true
         heldKey = key
         startGuardTap()
+        SilenceWatcher.shared.onSilence = { [weak self] in self?.release(reason: "silence") }
+        SilenceWatcher.shared.start(after: Settings.shared.silenceSeconds)
         let secs = Settings.shared.autoReleaseSeconds
         if secs > 0 {
             let w = DispatchWorkItem { [weak self] in self?.release(reason: "auto-release after \(secs)s") }
@@ -77,6 +79,7 @@ final class KeyLatch {
         held = false
         heldKey = nil
         DispatchQueue.main.async { self.stopGuardTap() }
+        SilenceWatcher.shared.stop()
         if was { Log.info("released (\(reason))") }
         onChange?()
         return was ? "released" : "released (was not latched)"

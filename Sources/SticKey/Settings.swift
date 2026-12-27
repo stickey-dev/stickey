@@ -16,6 +16,7 @@ final class Settings {
             "remotePort": 8765,
             "releaseOnInput": true,
             "showBadge": true,
+            "silenceSeconds": 0,
         ])
         if token.isEmpty { token = Settings.newToken() }
     }
@@ -47,6 +48,11 @@ final class Settings {
     var releaseOnInput: Bool {
         get { d.bool(forKey: "releaseOnInput") }
         set { d.set(newValue, forKey: "releaseOnInput") }
+    }
+    /// Release after this many seconds of silence while latched (0 = off). Needs the microphone.
+    var silenceSeconds: Int {
+        get { d.integer(forKey: "silenceSeconds") }
+        set { d.set(newValue, forKey: "silenceSeconds") }
     }
     /// A small "listening" badge on screen while latched.
     var showBadge: Bool {

@@ -13,6 +13,7 @@
   <key>LSMinimumSystemVersion</key><string>13.0</string>
   <key>LSUIElement</key><true/>
   <key>NSHumanReadableCopyright</key><string>MIT License</string>
+  <key>NSMicrophoneUsageDescription</key><string>Only if you turn on Release After Silence: SticKey watches the sound level while the key is held, to let go when you stop talking. Nothing is recorded, saved or sent.</string>
   <key>CFBundleURLTypes</key>
   <array>
     <dict>
