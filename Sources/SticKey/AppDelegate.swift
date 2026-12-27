@@ -123,6 +123,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(submenu("Release After Silence", silenceMenu))
         menu.addItem(item("Typing or Clicking Releases (Enter Sends)", #selector(toggleReleaseOnInput),
                           on: settings.releaseOnInput))
+        let sendMenu = NSMenu()
+        for (title, ms) in [("0.5 seconds", 500), ("1 second", 1000), ("1.5 seconds", 1500), ("2 seconds", 2000), ("3 seconds", 3000)] {
+            let i = item(title, #selector(chooseSendDelay(_:)), on: settings.sendDelayMs == ms)
+            i.tag = ms
+            sendMenu.addItem(i)
+        }
+        sendMenu.addItem(.separator())
+        sendMenu.addItem(disabled("If Enter sends before your words appear, pick longer."))
+        let sendItem = submenu("Enter Sends After", sendMenu)
+        sendItem.isHidden = !settings.releaseOnInput
+        menu.addItem(sendItem)
         menu.addItem(item("Show Listening Badge", #selector(toggleBadge), on: settings.showBadge))
         menu.addItem(.separator())
 
@@ -183,6 +194,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc private func toggleTapToLatch() { settings.tapToLatch.toggle() }
 
     @objc private func toggleReleaseOnInput() { settings.releaseOnInput.toggle() }
+
+    @objc private func chooseSendDelay(_ sender: NSMenuItem) { settings.sendDelayMs = sender.tag }
 
     @objc private func toggleBadge() {
         settings.showBadge.toggle()

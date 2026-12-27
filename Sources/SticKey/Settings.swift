@@ -17,6 +17,7 @@ final class Settings {
             "releaseOnInput": true,
             "showBadge": true,
             "silenceSeconds": 0,
+            "sendDelayMs": 1000,
         ])
         if token.isEmpty { token = Settings.newToken() }
     }
@@ -53,6 +54,13 @@ final class Settings {
     var silenceSeconds: Int {
         get { d.integer(forKey: "silenceSeconds") }
         set { d.set(newValue, forKey: "silenceSeconds") }
+    }
+    /// After Enter releases the key, wait this long before pressing Return,
+    /// so the voice app has time to put the words in.
+    var sendDelay: TimeInterval { Double(d.integer(forKey: "sendDelayMs")) / 1000 }
+    var sendDelayMs: Int {
+        get { d.integer(forKey: "sendDelayMs") }
+        set { d.set(newValue, forKey: "sendDelayMs") }
     }
     /// A small "listening" badge on screen while latched.
     var showBadge: Bool {

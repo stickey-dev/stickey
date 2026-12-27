@@ -11,8 +11,6 @@ final class KeyLatch {
 
     /// Marks events SticKey posts itself, so the keyboard tap ignores them.
     static let marker: Int64 = 0x5354_4B59  // "STKY"
-    /// Wait after releasing before Enter goes through, so the dictated text lands first.
-    static let sendDelay: TimeInterval = 0.6
 
     private(set) var held = false
     private var heldKey: LatchKey?
@@ -94,6 +92,7 @@ final class KeyLatch {
 
     private var guardTap: CFMachPort?
     private var guardSource: CFRunLoopSource?
+    private var pendingSend = false
 
     /// An active tap on key presses and clicks that exists only while the key is latched,
     /// so normal typing never passes through SticKey.
@@ -113,7 +112,7 @@ final class KeyLatch {
     }
 
     private func stopGuardTap() {
-        guard !held, let t = guardTap else { return }
+        guard !held, !pendingSend, let t = guardTap else { return }
         CGEvent.tapEnable(tap: t, enable: false)
         if let src = guardSource { CFRunLoopRemoveSource(CFRunLoopGetMain(), src, .commonModes) }
         CFMachPortInvalidate(t)
@@ -126,23 +125,37 @@ final class KeyLatch {
     /// A key or click arrived while latched: release, then send it on without the held keys.
     /// Returns false to swallow the original.
     fileprivate func handleWhileLatched(type: CGEventType, event: CGEvent) -> Bool {
-        guard held else { return true }
-        let key = heldKey ?? Settings.shared.latchKey
         let isReturn = type == .keyDown && [36, 76].contains(event.getIntegerValueField(.keyboardEventKeycode))
-        release(reason: isReturn ? "Enter pressed" : (type == .keyDown ? "typing" : "click"))
+        // While an Enter is waiting to be sent, swallow extra Enters (a held key repeats),
+        // so nothing goes out before the dictated text has landed.
+        if !held { return !(isReturn && pendingSend) }
+        let key = heldKey ?? Settings.shared.latchKey
+        if isReturn {
+            pendingSend = true
+            release(reason: "Enter pressed")
+            let code = CGKeyCode(event.getIntegerValueField(.keyboardEventKeycode))
+            DispatchQueue.main.asyncAfter(deadline: .now() + Settings.shared.sendDelay) { [weak self] in
+                guard let self = self else { return }
+                // Fresh events (not a copy of the old one), so apps see a normal, current Return.
+                for down in [true, false] {
+                    guard let e = CGEvent(keyboardEventSource: self.source, virtualKey: code, keyDown: down) else { continue }
+                    e.flags = CGEventFlags(rawValue: 0x100)
+                    e.setIntegerValueField(.keyboardEventKeyboardType, value: Int64(LMGetKbdType()))
+                    e.setIntegerValueField(.eventSourceUserData, value: KeyLatch.marker)
+                    e.post(tap: .cghidEventTap)
+                }
+                Log.info("sent Enter")
+                self.pendingSend = false
+                self.stopGuardTap()
+            }
+            return false
+        }
+        release(reason: type == .keyDown ? "typing" : "click")
         guard let copy = event.copy() else { return true }
         let heldBits = key.parts.reduce(UInt64(0)) { $0 | $1.flagMask | $1.deviceMask }
         copy.flags = CGEventFlags(rawValue: event.flags.rawValue & ~heldBits)
         copy.setIntegerValueField(.eventSourceUserData, value: KeyLatch.marker)
-        guard isReturn else { copy.post(tap: .cghidEventTap); return false }
-        // Give the voice app a moment to finish putting the words in, then press Return.
-        DispatchQueue.main.asyncAfter(deadline: .now() + KeyLatch.sendDelay) {
-            copy.post(tap: .cghidEventTap)
-            if let up = copy.copy() {
-                up.type = .keyUp
-                up.post(tap: .cghidEventTap)
-            }
-        }
+        copy.post(tap: .cghidEventTap)
         return false
     }
 
