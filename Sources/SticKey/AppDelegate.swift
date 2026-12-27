@@ -18,7 +18,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let menu = NSMenu()
         menu.delegate = self
         statusItem.menu = menu
-        latch.onChange = { [weak self] in self?.updateIcon() }
+        latch.onChange = { [weak self] in
+            self?.updateIcon()
+            ListeningBadge.shared.update(held: KeyLatch.shared.held)
+        }
         updateIcon()
 
         NSAppleEventManager.shared().setEventHandler(
@@ -104,6 +107,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             autoMenu.addItem(i)
         }
         menu.addItem(submenu("Auto-Release After", autoMenu))
+        menu.addItem(item("Typing or Clicking Releases (Enter Sends)", #selector(toggleReleaseOnInput),
+                          on: settings.releaseOnInput))
+        menu.addItem(item("Show Listening Badge", #selector(toggleBadge), on: settings.showBadge))
         menu.addItem(.separator())
 
         let remote = NSMenu()
@@ -161,6 +167,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc private func toggleLatch() { latch.toggle(reason: "menu") }
 
     @objc private func toggleTapToLatch() { settings.tapToLatch.toggle() }
+
+    @objc private func toggleReleaseOnInput() { settings.releaseOnInput.toggle() }
+
+    @objc private func toggleBadge() {
+        settings.showBadge.toggle()
+        ListeningBadge.shared.update(held: latch.held)
+    }
 
     @objc private func chooseKey(_ sender: NSMenuItem) {
         guard let raw = sender.representedObject as? String, let k = LatchKey(rawValue: raw) else { return }

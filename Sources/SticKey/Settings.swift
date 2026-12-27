@@ -14,6 +14,8 @@ final class Settings {
             "autoReleaseSeconds": 120,
             "remoteEnabled": false,
             "remotePort": 8765,
+            "releaseOnInput": true,
+            "showBadge": true,
         ])
         if token.isEmpty { token = Settings.newToken() }
     }
@@ -39,6 +41,17 @@ final class Settings {
     var autoReleaseSeconds: Int {
         get { d.integer(forKey: "autoReleaseSeconds") }
         set { d.set(newValue, forKey: "autoReleaseSeconds") }
+    }
+    /// While latched, typing or clicking releases the key first, then goes through
+    /// (so Enter sends your message, and a click lands as a normal click).
+    var releaseOnInput: Bool {
+        get { d.bool(forKey: "releaseOnInput") }
+        set { d.set(newValue, forKey: "releaseOnInput") }
+    }
+    /// A small "listening" badge on screen while latched.
+    var showBadge: Bool {
+        get { d.bool(forKey: "showBadge") }
+        set { d.set(newValue, forKey: "showBadge") }
     }
     /// HTTP remote control for buttons, Home Assistant, Stream Deck…
     var remoteEnabled: Bool {

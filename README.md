@@ -23,6 +23,8 @@ system-wide. Claude's voice mode on right ⌘ is the main example.
 ## Features
 
 - Menu bar app; the icon fills in while the key is latched
+- While latched, typing or clicking releases the key first; Enter releases and then sends
+- A small on-screen badge shows while the key is held
 - Choose the key: right ⌘, right ⌥, right ⌃, right ⇧, fn / 🌐, or right ⌘ + ⌥ together (for apps that listen for both)
 - Tap-to-latch keeps your shortcuts working (right ⌘+C still copies)
 - Auto-release after 30 s to 10 min, or never

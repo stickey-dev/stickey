@@ -11,6 +11,8 @@ final class KeyLatch {
 
     /// Marks events SticKey posts itself, so the keyboard tap ignores them.
     static let marker: Int64 = 0x5354_4B59  // "STKY"
+    /// Wait after releasing before Enter goes through, so the dictated text lands first.
+    static let sendDelay: TimeInterval = 0.6
 
     private(set) var held = false
     private var heldKey: LatchKey?
@@ -53,6 +55,7 @@ final class KeyLatch {
         post(key, down: true)
         held = true
         heldKey = key
+        startGuardTap()
         let secs = Settings.shared.autoReleaseSeconds
         if secs > 0 {
             let w = DispatchWorkItem { [weak self] in self?.release(reason: "auto-release after \(secs)s") }
@@ -73,6 +76,7 @@ final class KeyLatch {
         let was = held
         held = false
         heldKey = nil
+        DispatchQueue.main.async { self.stopGuardTap() }
         if was { Log.info("released (\(reason))") }
         onChange?()
         return was ? "released" : "released (was not latched)"
@@ -81,6 +85,62 @@ final class KeyLatch {
     @discardableResult
     func toggle(reason: String) -> String {
         held ? release(reason: reason) : latch(reason: reason)
+    }
+
+    // MARK: While latched: typing or clicking releases first
+
+    private var guardTap: CFMachPort?
+    private var guardSource: CFRunLoopSource?
+
+    /// An active tap on key presses and clicks that exists only while the key is latched,
+    /// so normal typing never passes through SticKey.
+    private func startGuardTap() {
+        guard Settings.shared.releaseOnInput, guardTap == nil else { return }
+        let mask = (1 << CGEventType.keyDown.rawValue) | (1 << CGEventType.leftMouseDown.rawValue)
+            | (1 << CGEventType.rightMouseDown.rawValue) | (1 << CGEventType.otherMouseDown.rawValue)
+        guard let t = CGEvent.tapCreate(tap: .cghidEventTap, place: .headInsertEventTap, options: .defaultTap,
+                                        eventsOfInterest: CGEventMask(mask), callback: guardCallback,
+                                        userInfo: nil) else { Log.info("guard tap failed"); return }
+        let src = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, t, 0)
+        CFRunLoopAddSource(CFRunLoopGetMain(), src, .commonModes)
+        CGEvent.tapEnable(tap: t, enable: true)
+        guardTap = t
+        guardSource = src
+        Log.info("guard tap on")
+    }
+
+    private func stopGuardTap() {
+        guard !held, let t = guardTap else { return }
+        CGEvent.tapEnable(tap: t, enable: false)
+        if let src = guardSource { CFRunLoopRemoveSource(CFRunLoopGetMain(), src, .commonModes) }
+        CFMachPortInvalidate(t)
+        guardTap = nil
+        guardSource = nil
+    }
+
+    fileprivate func reenableGuard() { if let t = guardTap { CGEvent.tapEnable(tap: t, enable: true) } }
+
+    /// A key or click arrived while latched: release, then send it on without the held keys.
+    /// Returns false to swallow the original.
+    fileprivate func handleWhileLatched(type: CGEventType, event: CGEvent) -> Bool {
+        guard held else { return true }
+        let key = heldKey ?? Settings.shared.latchKey
+        let isReturn = type == .keyDown && [36, 76].contains(event.getIntegerValueField(.keyboardEventKeycode))
+        release(reason: isReturn ? "Enter pressed" : (type == .keyDown ? "typing" : "click"))
+        guard let copy = event.copy() else { return true }
+        let heldBits = key.parts.reduce(UInt64(0)) { $0 | $1.flagMask | $1.deviceMask }
+        copy.flags = CGEventFlags(rawValue: event.flags.rawValue & ~heldBits)
+        copy.setIntegerValueField(.eventSourceUserData, value: KeyLatch.marker)
+        guard isReturn else { copy.post(tap: .cghidEventTap); return false }
+        // Give the voice app a moment to finish putting the words in, then press Return.
+        DispatchQueue.main.asyncAfter(deadline: .now() + KeyLatch.sendDelay) {
+            copy.post(tap: .cghidEventTap)
+            if let up = copy.copy() {
+                up.type = .keyUp
+                up.post(tap: .cghidEventTap)
+            }
+        }
+        return false
     }
 
     // MARK: Keyboard: tap to latch, tap again to release
@@ -169,4 +229,15 @@ private let keyboardCallback: CGEventTapCallBack = { _, type, event, _ in
         return Unmanaged.passUnretained(event)  // our own synthetic events
     }
     return KeyLatch.shared.handle(type: type, event: event) ? Unmanaged.passUnretained(event) : nil
+}
+
+private let guardCallback: CGEventTapCallBack = { _, type, event, _ in
+    if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
+        KeyLatch.shared.reenableGuard()
+        return Unmanaged.passUnretained(event)
+    }
+    if event.getIntegerValueField(.eventSourceUserData) == KeyLatch.marker {
+        return Unmanaged.passUnretained(event)
+    }
+    return KeyLatch.shared.handleWhileLatched(type: type, event: event) ? Unmanaged.passUnretained(event) : nil
 }
