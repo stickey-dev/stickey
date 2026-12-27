@@ -1,0 +1,30 @@
+# Words the privacy check (scripts/privacy_check.py) never treats as private on their own:
+# app and product names, and made-up names used in docs.
+# One per line, any case. Real people never go here: add them to the private list instead.
+stickey
+claude
+anthropic
+apple
+github
+google
+microsoft
+home assistant
+ikea
+symfonisk
+stream deck
+elgato
+flic
+raycast
+alfred
+hammerspoon
+keyboard maestro
+node-red
+wispr
+superwhisper
+chatgpt
+# generic words that also appear in the private list
+home
+mark
+terminal
+video
+design

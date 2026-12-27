@@ -1,0 +1,7 @@
+# Default gitleaks rules, plus the documentation's placeholder tokens.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Placeholder tokens in docs and examples"
+regexes = ['''YOUR_TOKEN''', '''\$TOKEN''', '''X-Token: …''']

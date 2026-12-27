@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SticKey: tap instead of hold</title>
+<meta name="claude:search" content="Landing page for SticKey, a free open-source Mac menu bar app that makes a hold-to-talk key sticky: tap once to start talking, tap again to stop. Sticky-note yellow page with an interactive keyboard where you can tap the right Command key, a hold-versus-tap timeline, button and smart-home setup, a permission walkthrough, install steps and FAQ. Also known as a push-to-talk toggle or sticky key for voice dictation.">
+<meta name="description" content="SticKey makes any hold-to-talk key on your Mac sticky. Tap once to start talking, tap again to stop. Free and open source.">
+<meta property="og:title" content="SticKey: tap instead of hold">
+<meta property="og:description" content="Make any hold-to-talk key on your Mac sticky. Works with Claude's voice mode, dictation apps, Home Assistant buttons, Stream Deck and more.">
+<meta property="og:image" content="https://stickey.dev/assets/icon.png">
+<meta name="theme-color" content="#ffd23f">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/"><img src="assets/icon.png" alt=""> SticKey</a>
+  <nav><a href="#how">How it works</a><a href="buttons/">Buttons</a><a href="#permission">Permission</a><a href="#faq">FAQ</a>
+  <a class="gh" href="https://github.com/stickey-dev/stickey">GitHub</a></nav>
+</header>
+
+<main>
+<section class="hero band">
+  <div class="wrap">
+    <div>
+      <h1>Tap instead of hold.</h1>
+      <p class="lead">Voice tools listen while you hold a key. SticKey holds it for you: tap right ⌘ once to start talking, tap again to stop. Your hands stay free while you speak.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/stickey-dev/stickey/releases/latest">Download for Mac</a>
+        <a class="btn" href="https://github.com/stickey-dev/stickey">View the code</a>
+      </div>
+      <p class="small">Free and open source · macOS 13 or later · lives in your menu bar</p>
+      <div class="try"><span id="state" class="state">Released</span><p id="said" class="said">Click the ⌘ key on the keyboard, or tap your own right ⌘.</p></div>
+    </div>
+
+    <div class="stage">
+      <svg viewBox="0 0 640 400" role="img" aria-label="A Mac keyboard corner. The right Command key can be clicked to latch it down.">
+        <defs>
+          <linearGradient id="deck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eceef2"/><stop offset="1" stop-color="#c3c6ce"/></linearGradient>
+          <linearGradient id="kt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c3f48"/><stop offset="1" stop-color="#2a2c33"/></linearGradient>
+          <linearGradient id="ks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17181c"/><stop offset="1" stop-color="#0b0c0e"/></linearGradient>
+          <linearGradient id="wv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2d33"/><stop offset="1" stop-color="#4a4d57"/></linearGradient>
+          <filter id="ledGlow" x="-100%" y="-300%" width="300%" height="700%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <symbol id="k" viewBox="0 0 58 64" preserveAspectRatio="none"><rect y="6" width="58" height="58" rx="9" fill="url(#ks)"/><rect width="58" height="58" rx="9" fill="url(#kt)"/><path d="M10 1.5h38" stroke="#fff" stroke-opacity=".18" stroke-width="1.4" stroke-linecap="round"/></symbol>
+        </defs>
+
+        <!-- sound wave rising from the key -->
+        <g id="bars" fill="url(#wv)">
+          <rect x="230" y="40" width="12" height="70" rx="6"/><rect x="250" y="22" width="12" height="88" rx="6"/>
+          <rect x="270" y="52" width="12" height="58" rx="6"/><rect x="290" y="8" width="12" height="102" rx="6"/>
+          <rect x="310" y="34" width="12" height="76" rx="6"/><rect x="330" y="16" width="12" height="94" rx="6"/>
+          <rect x="350" y="58" width="12" height="52" rx="6"/>
+        </g>
+
+        <!-- aluminium deck, bleeding off the bottom and sides -->
+        <clipPath id="deckClip"><rect x="24" y="128" width="700" height="320" rx="30"/></clipPath>
+        <rect x="24" y="128" width="700" height="320" rx="30" fill="url(#deck)"/>
+        <path d="M52 129.5h600" stroke="#fff" stroke-width="2" opacity=".8"/>
+        <g clip-path="url(#deckClip)">
+
+        <!-- letter row -->
+        <g font-family="-apple-system,Helvetica,Arial" font-size="15" fill="#e9e9ee" text-anchor="middle">
+          <use href="#k" x="36" y="148" width="58" height="64"/><text x="65" y="182">B</text>
+          <use href="#k" x="102" y="148" width="58" height="64"/><text x="131" y="182">N</text>
+          <use href="#k" x="168" y="148" width="58" height="64"/><text x="197" y="182">M</text>
+          <use href="#k" x="234" y="148" width="58" height="64"/><text x="263" y="182">,</text>
+          <use href="#k" x="300" y="148" width="58" height="64"/><text x="329" y="182">.</text>
+          <use href="#k" x="366" y="148" width="58" height="64"/><text x="395" y="182">/</text>
+          <use href="#k" x="432" y="148" width="230" height="64"/><text x="600" y="198" font-size="12" text-anchor="end">shift</text>
+        </g>
+
+        <!-- bottom row: space, right command (interactive), option, arrows -->
+        <g font-family="-apple-system,Helvetica,Arial" fill="#e9e9ee" text-anchor="middle">
+          <use href="#k" x="40" y="220" width="170" height="64"/>
+          <g id="rcmd" tabindex="0" role="button" aria-pressed="false" aria-label="Right Command key">
+            <rect x="218" y="230" width="96" height="58" rx="10" fill="#0b0c0e"/>
+            <g class="cap">
+              <rect x="218" y="220" width="96" height="58" rx="10" fill="url(#ks)"/>
+              <rect x="218" y="214" width="96" height="58" rx="10" fill="url(#kt)"/>
+              <path d="M230 215.5h72" stroke="#fff" stroke-opacity=".2" stroke-width="1.4" stroke-linecap="round"/>
+              <rect class="led" x="228" y="222" width="16" height="4" rx="2" fill="#55575f"/>
+              <text x="300" y="238" font-size="18" text-anchor="end">⌘</text>
+              <text x="300" y="262" font-size="12" text-anchor="end">command</text>
+            </g>
+          </g>
+          <use href="#k" x="322" y="220" width="66" height="64"/>
+          <text x="376" y="242" font-size="15" text-anchor="end">⌥</text><text x="376" y="264" font-size="12" text-anchor="end">option</text>
+          <use href="#k" x="396" y="248" width="58" height="36"/><text x="425" y="272" font-size="11">◀</text>
+          <use href="#k" x="462" y="220" width="58" height="30"/><text x="491" y="240" font-size="11">▲</text>
+          <use href="#k" x="462" y="254" width="58" height="30"/><text x="491" y="274" font-size="11">▼</text>
+          <use href="#k" x="528" y="248" width="58" height="36"/><text x="557" y="272" font-size="11">▶</text>
+        </g>
+        <!-- trackpad edge -->
+        <rect x="120" y="318" width="400" height="120" rx="18" fill="#d5d8de" stroke="#b9bcc4"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="band">
+  <div class="wrap">
+    <h2>Your hands are free while you talk.</h2>
+    <p class="lead">Holding a key for a whole sentence ties up a hand and cuts you off the moment you let go. With SticKey, two quick taps replace the hold.</p>
+    <div class="compare">
+      <div class="lane">
+        <h3>Hold to talk <span>without SticKey</span></h3>
+        <div class="track"><i class="hold" style="left:2%;width:84%">holding the key the whole time</i></div>
+        <div class="axis"><span>start</span><span>you speak</span><span>stop</span></div>
+      </div>
+      <div class="lane">
+        <h3>Tap, talk, tap <span>with SticKey</span></h3>
+        <div class="track"><i class="tap" style="left:2%">tap</i><i class="talk" style="left:12%;width:64%">hands free</i><i class="tap" style="left:78%">tap</i></div>
+        <div class="axis"><span>start</span><span>you speak</span><span>stop</span></div>
+      </div>
+    </div>
+
+    <div class="feats">
+      <div class="feat">
+        <svg viewBox="0 0 44 44"><rect x="4" y="8" width="36" height="30" rx="8" fill="#2b2d33"/><path d="M14 23v0M18 19v8M22 15v16M26 20v6M30 23v0" stroke="#ffd23f" stroke-width="3" stroke-linecap="round"/></svg>
+        <h3>Works with any hold-to-talk app</h3><p>Claude's voice mode, dictation and push-to-talk apps, voice chat. SticKey holds the key system-wide, so the app never needs to know it exists.</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 44 44"><rect x="3" y="12" width="18" height="20" rx="5" fill="#2b2d33"/><rect x="23" y="12" width="18" height="20" rx="5" fill="#2b2d33"/><text x="12" y="27" font-size="11" fill="#fff" text-anchor="middle" font-family="-apple-system,Helvetica">⌘</text><text x="32" y="27" font-size="11" fill="#fff" text-anchor="middle" font-family="-apple-system,Helvetica">C</text></svg>
+        <h3>Your shortcuts still work</h3><p>Only a quick tap on its own latches. ⌘C, ⌘Tab and holding the key behave exactly as before.</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 44 44"><circle cx="22" cy="23" r="16" fill="none" stroke="#2b2d33" stroke-width="4"/><path d="M22 14v10l6 4" stroke="#e5a400" stroke-width="4" stroke-linecap="round" fill="none"/></svg>
+        <h3>Never stuck down</h3><p>If you forget to tap again, it lets go by itself after 2 minutes. Pick 30 seconds to 10 minutes, or never.</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 44 44"><rect x="4" y="10" width="36" height="26" rx="7" fill="#2b2d33"/><text x="22" y="28" font-size="12" fill="#ffd23f" text-anchor="middle" font-family="-apple-system,Helvetica">⌥ ⌃ fn</text></svg>
+        <h3>Pick your key, or a pair</h3><p>Right ⌘ by default, or right ⌥, right ⌃, right ⇧ or fn. Need two at once? Choose ⌘ + ⌥: one tap holds both.</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="17" fill="#2b2d33"/><path d="M18 15l11 7-11 7z" fill="#ffd23f"/></svg>
+        <h3>Real buttons too</h3><p>A smart-home remote, Stream Deck, Apple Watch or a Shortcut can latch and release it over your home network.</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 44 44"><path d="M22 4l15 6v11c0 9-6.5 16-15 19C13.5 37 7 30 7 21V10z" fill="#2b2d33"/><path d="M15 22l5 5 9-10" stroke="#ffd23f" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Private by design</h3><p>No account, no analytics, no internet connection unless you turn on remote buttons. A few hundred lines of Swift you can read.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="apps band">
+  <div class="wrap">
+    <div>
+      <h2>Lives in your menu bar.</h2>
+      <p class="lead">The icon fills in while the key is held, so you always know when SticKey is holding it. Everything else is one click away.</p>
+      <ul class="ticks">
+        <li>Latch or release by hand, or with ⌘L</li>
+        <li>Choose the key and the auto-release time</li>
+        <li>Remote buttons: copy a ready-made Home Assistant config or curl command</li>
+        <li>Launch at login, no Dock icon</li>
+      </ul>
+    </div>
+    <div class="menu" aria-hidden="true">
+      <div class="menubar"><svg width="18" height="18" viewBox="0 0 18 18"><rect x="2" y="1.5" width="14" height="13.5" rx="3.6" fill="currentColor"/><path d="M5 8.25v0M7 7v2.5M9 5.9v4.7M11 7.1v2.3M13 8.25v0" stroke="#888" stroke-width="1.3" stroke-linecap="round"/></svg><span>9:41</span></div>
+      <div class="mrow dim">● Right ⌘ is latched</div>
+      <div class="mrow">Release <span>⌘L</span></div>
+      <hr>
+      <div class="mrow">✓ Tap Right ⌘ to Latch</div>
+      <div class="mrow">Key <span>›</span></div>
+      <div class="mrow">Auto-Release After <span>›</span></div>
+      <hr>
+      <div class="mrow">Remote Buttons <span>›</span></div>
+      <hr>
+      <div class="mrow dim">✓ Keyboard permission granted</div>
+      <div class="mrow">✓ Launch at Login</div>
+      <div class="mrow">Welcome &amp; Setup…</div>
+    </div>
+  </div>
+</section>
+
+<section class="buttons band">
+  <div class="wrap">
+    <h2>Press a real button.</h2>
+    <p class="lead">Put voice on a button across the room or on your wrist. SticKey takes <code>stickey://toggle</code> links on your Mac and token-protected requests from your home network.</p>
+    <div class="devices">
+      <a class="dev" href="buttons/#home-assistant-any-zigbee--z-wave--matter-button">
+        <svg viewBox="0 0 80 80"><circle cx="40" cy="42" r="30" fill="#f2f0ea"/><circle cx="40" cy="42" r="30" fill="none" stroke="#c9c4b5" stroke-width="2"/><path d="M35 33l13 9-13 9z" fill="#2b2d33"/><circle cx="40" cy="20" r="3" fill="#c9c4b5"/><circle cx="40" cy="64" r="3" fill="#c9c4b5"/></svg>
+        Home Assistant<small>Any Zigbee, Z-Wave or Matter button</small></a>
+      <a class="dev" href="buttons/#apple-shortcuts-iphone-apple-watch-mac-siri-action-button">
+        <svg viewBox="0 0 80 80"><rect x="28" y="4" width="24" height="14" rx="4" fill="#4a4d57"/><rect x="28" y="62" width="24" height="14" rx="4" fill="#4a4d57"/><rect x="20" y="14" width="40" height="52" rx="12" fill="#111"/><rect x="24" y="18" width="32" height="44" rx="9" fill="#23241f"/><circle cx="40" cy="40" r="10" fill="#ffd23f"/><rect x="61" y="30" width="4" height="10" rx="2" fill="#4a4d57"/></svg>
+        Shortcuts &amp; Watch<small>iPhone, Apple Watch, Siri, Action button</small></a>
+      <a class="dev" href="buttons/#elgato-stream-deck">
+        <svg viewBox="0 0 80 80"><rect x="6" y="18" width="68" height="44" rx="8" fill="#111"/><g fill="#33363e"><rect x="13" y="25" width="14" height="14" rx="3"/><rect x="33" y="25" width="14" height="14" rx="3"/><rect x="53" y="25" width="14" height="14" rx="3"/><rect x="13" y="43" width="14" height="14" rx="3"/><rect x="53" y="43" width="14" height="14" rx="3"/></g><rect x="33" y="43" width="14" height="14" rx="3" fill="#ffd23f"/></svg>
+        Stream Deck<small>One key to latch and release</small></a>
+      <a class="dev" href="buttons/#flic-buttons">
+        <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="26" fill="#f2f0ea"/><circle cx="40" cy="40" r="18" fill="#fff" stroke="#e0dccf" stroke-width="2"/><circle cx="40" cy="40" r="4" fill="#ffd23f"/></svg>
+        Flic<small>Click to toggle, hold to talk</small></a>
+      <a class="dev" href="buttons/#raycast--alfred--keyboard-maestro--bettertouchtool">
+        <svg viewBox="0 0 80 80"><rect x="12" y="20" width="56" height="44" rx="10" fill="#0b0c0e"/><rect x="12" y="16" width="56" height="42" rx="10" fill="#33363e"/><text x="40" y="44" font-size="18" fill="#ffd23f" text-anchor="middle" font-family="JetBrains Mono,Menlo,monospace">⌘K</text></svg>
+        Raycast and friends<small>Alfred, Keyboard Maestro, BetterTouchTool</small></a>
+      <a class="dev" href="buttons/#terminal--scripts">
+        <svg viewBox="0 0 80 80"><rect x="8" y="14" width="64" height="52" rx="8" fill="#111"/><path d="M20 34l8 6-8 6" stroke="#ffd23f" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M34 47h16" stroke="#8c8370" stroke-width="3" stroke-linecap="round"/></svg>
+        Scripts<small>curl, Hammerspoon, Node-RED</small></a>
+    </div>
+    <div class="flow"><span>IKEA remote: play</span><b>→</b><span>Home Assistant</span><b>→</b><span>SticKey</span><b>→</b><span>Claude starts listening</span></div>
+    <pre><code>curl -X POST -H 'X-Token: YOUR_TOKEN' http://my-mac.local:8765/toggle</code></pre>
+    <p class="small" style="color:#b9b19b;margin-top:12px">The full guide, with Home Assistant configuration you can paste: <a href="buttons/">stickey.dev/buttons</a></p>
+  </div>
+</section>
+
+<section id="permission" class="perm band">
+  <div class="wrap">
+    <div>
+      <h2>About that big permission.</h2>
+      <p class="lead">To hold a key in every app, SticKey needs macOS's keyboard permission. macOS shows the same strong warning for every app that asks, because it can't know what an app will do with it.</p>
+      <div class="does">
+        <h3>What SticKey does with it</h3>
+        <ul>
+          <li>Watches for a quick tap of the one key you chose.</li>
+          <li>Presses and releases that key for you. Nothing else.</li>
+          <li>Never reads, saves or sends what you type.</li>
+          <li>No internet connection unless you turn on remote buttons.</li>
+          <li>Open source, so you can <a href="https://github.com/stickey-dev/stickey/tree/main/Sources/SticKey">read every line</a>.</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <h3>Turning it on takes about a minute</h3>
+      <p class="small">SticKey's welcome window walks you through it with a short animation, and turns green when you're done.</p>
+      <img src="assets/welcome.png" alt="SticKey's welcome window: what it does with the permission, an animated System Settings walkthrough, and numbered steps" style="border-radius:14px;box-shadow:0 24px 50px -24px #0007;margin:8px 0 22px" loading="lazy">
+      <ol>
+        <li><div><b>Click Open System Settings in the welcome window.</b><span>It opens Privacy &amp; Security → System &amp; App Protection Override, with SticKey already in the list.</span></div></li>
+        <li><div><b>Click SticKey and choose Override System Protections.</b><span>Not "Choose Apps": the per-app option can't hold a key for every app.</span></div></li>
+        <li><div><b>Click OK in each section of the warning, then Allow.</b><span>Confirm with your password or Touch ID. On older macOS you just switch SticKey on under Accessibility.</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="install band">
+  <div class="wrap">
+    <div>
+      <h2>Get SticKey.</h2>
+      <p class="lead">Download, drag to Applications, open. The welcome window does the rest.</p>
+      <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 12px">
+        <a class="btn primary" href="https://github.com/stickey-dev/stickey/releases/latest">Download for Mac</a>
+        <a class="btn" href="buttons/">Set up a button</a>
+      </div>
+      <p class="small">First launch: if macOS says it can't check the developer, right-click SticKey and choose Open.</p>
+    </div>
+    <div>
+      <h3>Or build it yourself</h3>
+      <pre><code>git clone https://github.com/stickey-dev/stickey
+cd stickey &amp;&amp; ./scripts/build.sh
+open build/SticKey.app</code></pre>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq band">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>Does it work with apps other than Claude?</summary><p>Yes. Anything that reacts to holding a modifier key works: dictation and push-to-talk apps, voice chat in games, and more. Pick the key your app listens for.</p></details>
+    <details><summary>Why can Claude listen for a key without this permission, but SticKey can't?</summary><p>Listening for your own shortcut needs a light permission. Pressing a key inside other apps is different: macOS only allows it under the full keyboard permission, and that is exactly what holding the key down for you takes.</p></details>
+    <details><summary>Will my ⌘ shortcuts still work?</summary><p>Yes. Only a quick tap with no other key in between latches. ⌘C, ⌘Tab and holding the key all behave normally.</p></details>
+    <details><summary>What if I forget it's latched?</summary><p>It lets go by itself after 2 minutes by default, and the menu bar icon is filled in while it's held.</p></details>
+    <details><summary>Is the remote control safe?</summary><p>It's off by default. When on, every request needs a secret token, and it's meant for your home network only. Don't expose the port to the internet; use a VPN for that.</p></details>
+    <details><summary>Who makes SticKey?</summary><p>An independent open-source project, not affiliated with Anthropic, Apple or any app it works with. Questions or ideas: <a href="mailto:hello@stickey.dev">hello@stickey.dev</a>.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="/"><img src="assets/icon.png" alt=""> SticKey</a>
+    <nav><a href="https://github.com/stickey-dev/stickey">GitHub</a><a href="buttons/">Button guide</a><a href="#permission">Permission</a><a href="mailto:hello@stickey.dev">hello@stickey.dev</a></nav>
+    <p class="small">MIT licensed. Not affiliated with Anthropic, Apple or any app it works with.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const key = document.getElementById('rcmd'), bars = document.getElementById('bars'),
+        state = document.getElementById('state'), said = document.getElementById('said');
+  const idle = said.textContent;
+  const line = 'Example: "Draft a reply to the team: the launch moves to Thursday, and I\'ll send the notes after lunch."';
+  let on = false, timer = null;
+  const type = () => {
+    let i = 0; clearInterval(timer);
+    timer = setInterval(() => {
+      if (!on) return clearInterval(timer);
+      i++; said.textContent = line.slice(0, i);
+      const c = document.createElement('span'); c.className = 'cur'; said.append(c);
+      if (i >= line.length) clearInterval(timer);
+    }, 38);
+  };
+  const set = v => {
+    on = v;
+    key.classList.toggle('down', on); key.setAttribute('aria-pressed', on);
+    bars.classList.toggle('on', on);
+    state.classList.toggle('on', on);
+    state.textContent = on ? 'Latched: listening' : 'Released';
+    if (on) type(); else { clearInterval(timer); said.textContent = idle; }
+  };
+  key.addEventListener('click', () => set(!on));
+  key.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); set(!on); } });
+  // A real tap of the right Command key on this keyboard does the same
+  let downAt = 0, other = false;
+  addEventListener('keydown', e => {
+    if (e.code === 'MetaRight') { if (!e.repeat) { downAt = performance.now(); other = false; } }
+    else if (downAt) other = true;
+  });
+  addEventListener('keyup', e => {
+    if (e.code === 'MetaRight') { if (!other && performance.now() - downAt < 300) set(!on); downAt = 0; }
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buttons and automations · SticKey</title>
+<meta name="description" content="Latch and release your Mac's hold-to-talk key from Home Assistant, Apple Shortcuts, Apple Watch, Stream Deck, Flic, Raycast, Hammerspoon, Node-RED or curl.">
+<meta name="theme-color" content="#ffd23f">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="../"><img src="../assets/icon.png" alt=""> SticKey</a>
+  <nav><a href="../#how">How it works</a><a href="./">Buttons</a><a href="../#permission">Permission</a><a href="../#faq">FAQ</a>
+  <a class="gh" href="https://github.com/stickey-dev/stickey">GitHub</a></nav>
+</header>
+
+<main>
+<section class="hero band" style="padding-bottom:clamp(40px,5vw,64px)">
+  <div class="wrap" style="grid-template-columns:minmax(0,1fr)">
+    <div>
+      <h1 style="font-size:clamp(36px,5vw,60px)">Latch it with a button.</h1>
+      <p class="lead">Any button that can send a web request or open a link can latch and release your talk key: a smart-home remote, a Stream Deck key, your Apple Watch. Press once to start talking, press again to stop.</p>
+      <div class="flow" style="margin-top:22px"><span style="background:#fff9">Press</span><b style="color:var(--ink)">→</b><span style="background:#fff9">SticKey holds the key</span><b style="color:var(--ink)">→</b><span style="background:#fff9">Press again</span><b style="color:var(--ink)">→</b><span style="background:#fff9">it lets go</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-bottom:0">
+  <div class="wrap">
+    <h2 style="font-size:clamp(26px,3vw,36px)">Three steps for any button</h2>
+    <div class="feats" style="margin-top:20px">
+      <div class="feat"><h3>1. Turn on Remote Buttons</h3><p>In SticKey's menu, open Remote Buttons and switch it on. SticKey makes a secret token for you.</p></div>
+      <div class="feat"><h3>2. Copy the ready-made setup</h3><p>The same menu copies a curl command or Home Assistant configuration with your Mac's address and token already filled in.</p></div>
+      <div class="feat"><h3>3. Point your button at toggle</h3><p>One press latches, the next releases. For hold-to-talk on a button, send press on button down and release on button up.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="band" style="padding-top:28px"><div class="wrap"><article class="doc" id="doc" style="margin:0;padding:0"><p>Loading the guide… or <a href="https://github.com/stickey-dev/stickey/blob/main/docs/buttons.md">read it on GitHub</a>.</p></article></div></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/icon.png" alt=""> SticKey</a>
+    <nav><a href="https://github.com/stickey-dev/stickey">GitHub</a><a href="../#permission">Permission</a><a href="mailto:hello@stickey.dev">hello@stickey.dev</a></nav>
+    <p class="small">MIT licensed. Not affiliated with Anthropic, Apple or any app it works with.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js" integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi" crossorigin="anonymous"></script>
+<script>
+  // The guide lives in docs/buttons.md; the website workflow copies it here.
+  fetch('buttons.md').then(r => r.text()).then(md => {
+    const doc = document.getElementById('doc');
+    doc.innerHTML = marked.parse(md.replace(/^# .*\n/, ''));
+    doc.querySelectorAll('table').forEach(t => { const w = document.createElement('div'); w.className = 'tw'; t.before(w); w.append(t); });
+    // GitHub-style heading anchors so links like #home-assistant… work
+    doc.querySelectorAll('h1,h2,h3').forEach(h => {
+      h.id = h.textContent.trim().toLowerCase().replace(/[^\w\s-]/g, '').replace(/\s/g, '-');
+    });
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  });
+</script>
+</body>
+</html>
