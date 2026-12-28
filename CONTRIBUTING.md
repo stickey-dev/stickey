@@ -13,6 +13,8 @@ open /Applications/SticKey.app
 Ad-hoc builds lose the keyboard permission on every rebuild. Sign with a stable identity to keep it:
 `SIGN_IDENTITY="My Cert" ./scripts/build.sh` (a self-signed code-signing certificate is enough).
 
+For how it all works, releases, the website and open items, see [docs/MAINTAINING.md](docs/MAINTAINING.md).
+
 ## Where things are
 
 | File | What it does |
